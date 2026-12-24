@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Mind Store v30 | مكتبة الفيدك والحساب الذهني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #080b12;
+      --bg-2: #0f1524;
+      --card: rgba(17, 23, 38, 0.94);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --input-bg: #0b101b;
+      --photo-bg: #0d111a;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-2: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.97);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --input-bg: #f8fafc;
+      --photo-bg: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 10%, rgba(244, 114, 182, 0.16), transparent 38%),
+        linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .bm-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bm-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(56, 189, 248, 0.24), 0 12px 24px -12px rgba(244, 114, 182, 0.24);
+    }
+
+    .bm-btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #f472b6);
+      color: #080b12;
+      border-radius: 12px;
+      font-weight: 900;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+    }
+    .bm-btn-primary:hover {
+      opacity: 0.96;
+      box-shadow: 0 10px 24px -6px rgba(244, 114, 182, 0.45);
+    }
+    .bm-btn-primary:active { transform: scale(0.97); }
+
+    .bm-btn-secondary {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .bm-btn-secondary:hover { border-color: rgba(56, 189, 248, 0.55); }
+
+    .bm-input {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bm-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .bm-muted { color: var(--muted); }
+    .bm-gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bm-header {
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Soft layered glow/shadow frame for B-Mind Logo */
+    .bm-logo-frame {
+      position: relative;
+      background: #080b12;
+      border-radius: 24%;
+      padding: 3px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        0 10px 26px rgba(56, 189, 248, 0.22),
+        0 16px 40px rgba(244, 114, 182, 0.28),
+        inset 0 0 14px rgba(167, 139, 250, 0.18);
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bm-logo-frame > * {
+      width: 100%;
+      height: 100%;
+      border-radius: 20%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Trainer Photo Frame: uncropped with neutral background */
+    .trainer-photo-box {
+      width: 100%;
+      max-width: 132px;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8, #f472b6);
+      flex-shrink: 0;
+    }
+    .trainer-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: var(--photo-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .trainer-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    /* Soroban Abacus: STRICT LTR (Tens LEFT, Ones RIGHT) */
+    .soroban-frame {
+      direction: ltr !important;
+      background: linear-gradient(180deg, #161d30 0%, #0a0e18 100%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      touch-action: none;
+      user-select: none;
+    }
+    [data-theme="light"] .soroban-frame {
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      border-color: #0284c7;
+    }
+    .soroban-grid {
+      direction: ltr !important;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+    }
+    .soroban-rod {
+      position: relative;
+      height: 256px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .soroban-rod-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #475569, #cbd5e1, #475569);
+      z-index: 1;
+    }
+    .soroban-beam {
+      position: absolute;
+      left: 0; right: 0; top: 76px;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #38bdf8, #f472b6);
+      z-index: 3;
+    }
+    .soroban-bead {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 28px;
+      border-radius: 999px;
+      z-index: 4;
+      cursor: grab;
+      touch-action: none;
+      transition: top 0.15s ease, box-shadow 0.15s ease;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    .soroban-bead.heaven { background: linear-gradient(180deg, #f472b6, #be185d); }
+    .soroban-bead.earth { background: linear-gradient(180deg, #38bdf8, #0369a1); }
+    .soroban-bead.active {
+      border-color: #fde047;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.65), 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #080b12 !important;
+      }
+      body > *:not(#certModal) { display: none !important; }
+      #certModal {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        background: #080b12 !important;
+        padding: 20px !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      #certPrintArea {
+        display: block !important;
+        width: 100% !important;
+        max-width: 780px !important;
+        border: 3px solid #f472b6 !important;
+        background: #080b12 !important;
+        color: #f8fafc !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 z-[200] pointer-events-none hidden w-full h-full"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[180] hidden items-center gap-2 bm-card px-5 py-3 shadow-2xl font-bold text-sm border border-sky-400/50">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="relative z-50 px-10 py-2 text-center text-xs font-extrabold text-[#080b12]" style="background: linear-gradient(90deg, #38bdf8, #f472b6);">
+    <span id="announcementText"></span>
+    <button type="button" id="closeAnnouncementBtn" aria-label="Close announcement"
+      class="absolute top-1/2 -translate-y-1/2 end-2.5 w-6 h-6 rounded-full bg-black/15 hover:bg-black/30 flex items-center justify-center">
+      <i class="fa-solid fa-xmark text-xs"></i>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="bm-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="bm-logo-slot bm-logo-frame w-11 h-11 shrink-0"></span>
+        <div class="leading-tight">
+          <div class="text-base sm:text-xl font-black tracking-tight">B-Mind <span class="bm-gradient-text">Store</span></div>
+          <p id="headerSub" class="hidden sm:block text-[11px] bm-muted font-semibold"></p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="currencyToggle" class="bm-btn-secondary h-9 px-2.5 text-xs flex items-center gap-1">
+          <i class="fa-solid fa-coins text-sky-400"></i>
+          <span id="currencyLabel">JOD</span>
+        </button>
+        <button type="button" id="langToggle" class="bm-btn-secondary h-9 px-2.5 text-xs flex items-center gap-1 font-black">
+          <i class="fa-solid fa-globe text-pink-400"></i>
+          <span id="langLabel">EN</span>
+        </button>
+        <button type="button" id="themeToggle" class="bm-btn-secondary h-9 w-9 flex items-center justify-center text-sm" aria-label="Toggle theme">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+        <button type="button" id="openCartBtn" class="bm-btn-secondary h-9 px-3 text-xs flex items-center gap-1.5 border-sky-400/40">
+          <i class="fa-solid fa-bag-shopping text-pink-400"></i>
+          <span id="cartBtnLabel" class="hidden sm:inline"></span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-black text-[#080b12] bg-gradient-to-r from-sky-400 to-pink-400">0</span>
+        </button>
+        <!-- Lock-Icon-Only Owner Dashboard Button -->
+        <button type="button" id="headerAdminBtn" class="bm-btn-secondary h-9 w-9 flex items-center justify-center border-pink-400/40"
+          aria-label="Owner Dashboard" title="1992">
+          <i class="fa-solid fa-lock text-pink-400 text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 text-center">
+      <div class="bm-logo-slot bm-logo-frame w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-5"></div>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bm-card text-xs font-extrabold mb-3 border border-sky-400/35">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span id="heroBadge"></span>
+      </div>
+      <h1 id="heroTitle" class="text-3xl sm:text-5xl font-black tracking-tight mb-3"></h1>
+      <p id="heroDesc" class="text-sm sm:text-base bm-muted max-w-2xl mx-auto leading-relaxed mb-6"></p>
+
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-7 relative">
+          <i class="fa-solid fa-magnifying-glass text-sky-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"></i>
+          <input type="text" id="searchInput" class="bm-input w-full py-3 ps-10 pe-3 text-sm" />
+        </div>
+        <div class="sm:col-span-5 flex gap-2">
+          <input type="text" id="heroPromoInput" value="BMIND2" dir="ltr" class="bm-input flex-grow min-w-0 px-3 py-3 text-sm font-black uppercase text-center" />
+          <button type="button" id="applyHeroPromoBtn" class="bm-btn-primary px-4 py-3 text-xs shrink-0"></button>
+        </div>
+      </div>
+      <p id="heroPromoMsg" class="text-xs font-bold text-emerald-400 mt-2.5"></p>
+    </section>
+
+    <!-- 4 Interactive Quick-Hub Cards -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" id="openQuizBtn" class="bm-card bm-card-hover p-5 text-start flex flex-col gap-2 w-full">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">🎯</span>
+            <span id="hubQuizBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-400"></span>
+          </div>
+          <h3 id="hubQuizTitle" class="text-sm sm:text-base font-black"></h3>
+          <p id="hubQuizDesc" class="text-xs bm-muted flex-grow"></p>
+          <span id="hubQuizAction" class="text-xs font-extrabold text-pink-400"></span>
+        </button>
+
+        <button type="button" id="openAbacusBtn" class="bm-card bm-card-hover p-5 text-start flex flex-col gap-2 w-full">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">🧮</span>
+            <span id="hubAbacusBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400"></span>
+          </div>
+          <h3 id="hubAbacusTitle" class="text-sm sm:text-base font-black"></h3>
+          <p id="hubAbacusDesc" class="text-xs bm-muted flex-grow"></p>
+          <span id="hubAbacusAction" class="text-xs font-extrabold text-sky-400"></span>
+        </button>
+
+        <button type="button" id="openSchoolsBtn" class="bm-card bm-card-hover p-5 text-start flex flex-col gap-2 w-full">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">🏫</span>
+            <span id="hubSchoolsBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400"></span>
+          </div>
+          <h3 id="hubSchoolsTitle" class="text-sm sm:text-base font-black"></h3>
+          <p id="hubSchoolsDesc" class="text-xs bm-muted flex-grow"></p>
+          <span id="hubSchoolsAction" class="text-xs font-extrabold text-emerald-400"></span>
+        </button>
+
+        <button type="button" id="shareStoreBtn" class="bm-card bm-card-hover p-5 text-start flex flex-col gap-2 w-full">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">🔗</span>
+            <span id="hubShareBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400"></span>
+          </div>
+          <h3 id="hubShareTitle" class="text-sm sm:text-base font-black"></h3>
+          <p id="hubShareDesc" class="text-xs bm-muted flex-grow"></p>
+          <span id="hubShareAction" class="text-xs font-extrabold text-amber-400"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <h2 class="text-2xl font-black flex items-center gap-2.5">
+          <span class="w-2 h-7 rounded-full bg-gradient-to-b from-sky-400 to-pink-400"></span>
+          <span id="productsHeading"></span>
+        </h2>
+        <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainersSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center mb-8">
+        <h2 id="trainersHeading" class="text-2xl sm:text-3xl font-black mb-2"></h2>
+        <p id="trainersSub" class="text-xs sm:text-sm bm-muted"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bm-card p-6 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <div class="trainer-photo-box">
+            <div class="trainer-photo-inner">
+              <span id="rawanFallback" class="text-3xl font-black bm-gradient-text">R</span>
+              <img id="rawanImg" alt="Rawan Aldarawish" class="hidden" />
+            </div>
+          </div>
+          <div class="text-center sm:text-start flex-grow space-y-2">
+            <h3 id="rawanName" class="text-xl font-black"></h3>
+            <ul class="text-xs sm:text-sm bm-muted space-y-1.5 text-start">
+              <li><i class="fa-solid fa-certificate text-sky-400 me-1.5"></i><span class="cred-intl"></span></li>
+              <li><i class="fa-solid fa-award text-pink-400 me-1.5"></i><span class="cred-lg"></span></li>
+            </ul>
+            <a href="https://wa.me/962780680121" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs font-extrabold text-emerald-400 hover:underline pt-1">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span dir="ltr">+962 78 068 0121 • Orange Money: 0780680121</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bm-card p-6 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <div class="trainer-photo-box">
+            <div class="trainer-photo-inner">
+              <span id="baraaFallback" class="text-3xl font-black bm-gradient-text">B</span>
+              <img id="baraaImg" alt="Baraa Abu Wardeh" class="hidden" />
+            </div>
+          </div>
+          <div class="text-center sm:text-start flex-grow space-y-2">
+            <h3 id="baraaName" class="text-xl font-black"></h3>
+            <ul class="text-xs sm:text-sm bm-muted space-y-1.5 text-start">
+              <li><i class="fa-solid fa-certificate text-sky-400 me-1.5"></i><span class="cred-intl"></span></li>
+              <li><i class="fa-solid fa-award text-pink-400 me-1.5"></i><span class="cred-lg"></span></li>
+            </ul>
+            <a href="https://wa.me/962781345622" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-400 hover:underline pt-1">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span dir="ltr">+962 78 134 5622 • CliQ / IIAB: 0781345622</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visitor Reviews -->
+    <section id="reviewsSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <h2 class="text-2xl font-black flex items-center gap-2.5">
+          <span class="w-2 h-7 rounded-full bg-gradient-to-b from-pink-400 to-sky-400"></span>
+          <span id="reviewsHeading"></span>
+        </h2>
+        <button type="button" id="toggleReviewFormBtn" class="bm-btn-secondary px-4 py-2 text-xs self-start sm:self-auto"></button>
+      </div>
+      <form id="reviewForm" class="hidden bm-card p-5 mb-6 grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <input type="text" id="reviewName" required class="bm-input sm:col-span-4 px-3 py-2.5 text-sm" />
+        <select id="reviewStars" class="bm-input sm:col-span-2 px-3 py-2.5 text-sm">
+          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+          <option value="4">⭐⭐⭐⭐ (4)</option>
+          <option value="3">⭐⭐⭐ (3)</option>
+        </select>
+        <input type="text" id="reviewText" required class="bm-input sm:col-span-4 px-3 py-2.5 text-sm" />
+        <button type="submit" id="reviewSubmitBtn" class="bm-btn-primary sm:col-span-2 py-2.5 text-xs"></button>
+      </form>
+      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqSection" class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <h2 id="faqHeading" class="text-2xl font-black text-center mb-6"></h2>
+      <div id="faqList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bm-header border-t border-b-0 py-6 px-4 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
+      <div class="flex items-center gap-2.5">
+        <span class="bm-logo-slot bm-logo-frame w-10 h-10"></span>
+        <span class="font-black text-base">B-Mind <span class="bm-gradient-text">Store</span></span>
+      </div>
+      <p id="footerCopy" class="text-xs bm-muted font-bold"></p>
+      <button type="button" id="footerAdminBtn" class="bm-btn-secondary h-9 w-9 flex items-center justify-center border-pink-400/40"
+        aria-label="Owner Dashboard" title="1992">
+        <i class="fa-solid fa-lock text-pink-400 text-xs"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Placement Quiz Modal -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-lg w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="quizModalTitle" class="text-lg font-black"></h3>
+          <p id="quizProgressText" class="text-xs font-bold text-pink-400"></p>
+        </div>
+        <button type="button" id="closeQuizBtn" class="bm-btn-secondary w-9 h-9 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+        <div id="quizProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-pink-400 transition-all duration-300" style="width:16.6%"></div>
+      </div>
+      <div id="quizQuestionArea" class="space-y-4">
+        <p id="quizQuestionText" class="text-base sm:text-lg font-black text-center py-2"></p>
+        <div id="quizOptionsGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+      <div id="quizResultArea" class="hidden text-center space-y-3 py-2">
+        <div class="text-4xl">🏆</div>
+        <h4 id="quizResultTitle" class="text-xl font-black bm-gradient-text"></h4>
+        <p id="quizScoreBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-pink-500/15 text-pink-400"></p>
+        <p id="quizResultDesc" class="text-xs sm:text-sm bm-muted"></p>
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          <button type="button" id="quizOpenCertBtn" class="bm-btn-primary px-5 py-2.5 text-xs"></button>
+          <button type="button" id="quizRestartBtn" class="bm-btn-secondary px-4 py-2.5 text-xs"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soroban Abacus Modal -->
+  <div id="abacusModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="abacusModalTitle" class="text-lg font-black"></h3>
+          <p id="abacusQProgress" class="text-xs font-bold text-sky-400"></p>
+        </div>
+        <button type="button" id="closeAbacusBtn" class="bm-btn-secondary w-9 h-9 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex items-center justify-between p-3 rounded-xl border border-sky-400/30 bg-sky-500/10">
+        <div id="abacusQPrompt" class="text-sm sm:text-base font-black"></div>
+        <div class="text-center px-3 py-1 rounded-lg bg-black/30">
+          <div id="abacusReadoutLabel" class="text-[10px] bm-muted font-bold"></div>
+          <div id="abacusReadout" class="text-2xl font-black bm-gradient-text" dir="ltr">0</div>
+        </div>
+      </div>
+      <div class="soroban-frame p-4" dir="ltr">
+        <div class="soroban-grid" dir="ltr">
+          <div class="soroban-beam"></div>
+          <div class="flex flex-col items-center">
+            <div class="soroban-rod w-full" data-col="tens">
+              <div class="soroban-rod-line"></div>
+              <div class="soroban-bead heaven" data-col="tens" data-type="heaven" data-index="0" style="top:8px"></div>
+              <div class="soroban-bead earth" data-col="tens" data-type="earth" data-index="0" style="top:128px"></div>
+              <div class="soroban-bead earth" data-col="tens" data-type="earth" data-index="1" style="top:160px"></div>
+              <div class="soroban-bead earth" data-col="tens" data-type="earth" data-index="2" style="top:192px"></div>
+              <div class="soroban-bead earth" data-col="tens" data-type="earth" data-index="3" style="top:224px"></div>
+            </div>
+            <span id="tensLabel" class="mt-2 text-xs font-extrabold text-pink-400"></span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="soroban-rod w-full" data-col="ones">
+              <div class="soroban-rod-line"></div>
+              <div class="soroban-bead heaven" data-col="ones" data-type="heaven" data-index="0" style="top:8px"></div>
+              <div class="soroban-bead earth" data-col="ones" data-type="earth" data-index="0" style="top:128px"></div>
+              <div class="soroban-bead earth" data-col="ones" data-type="earth" data-index="1" style="top:160px"></div>
+              <div class="soroban-bead earth" data-col="ones" data-type="earth" data-index="2" style="top:192px"></div>
+              <div class="soroban-bead earth" data-col="ones" data-type="earth" data-index="3" style="top:224px"></div>
+            </div>
+            <span id="onesLabel" class="mt-2 text-xs font-extrabold text-sky-400"></span>
+          </div>
+        </div>
+      </div>
+      <div id="abacusFeedback" class="hidden text-center text-xs font-extrabold py-2 px-3 rounded-xl"></div>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="abacusResetBtn" class="bm-btn-secondary px-4 py-2.5 text-xs"></button>
+        <button type="button" id="abacusCheckBtn" class="bm-btn-primary px-5 py-2.5 text-xs"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="max-w-xl w-full space-y-4">
+      <div class="no-print bm-card p-3.5 border border-sky-400/40">
+        <label for="certLiveNameInput" id="certInputLabel" class="block text-xs font-extrabold text-sky-400 mb-1.5"></label>
+        <input type="text" id="certLiveNameInput" class="bm-input w-full px-4 py-2.5 text-sm sm:text-base font-black text-center" />
+      </div>
+      <div id="certPrintArea" class="bm-card p-6 sm:p-8 text-center relative border-2 border-pink-400" style="background: radial-gradient(circle at top, rgba(56,189,248,0.18), rgba(244,114,182,0.12) 55%, #080b12 85%); color:#f8fafc;">
+        <button type="button" id="closeCertBtn" class="no-print absolute top-4 end-4 w-8 h-8 rounded-full bm-btn-secondary flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="bm-logo-slot bm-logo-frame w-24 h-24 mx-auto mb-3"></div>
+        <div id="certBadgeText" class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-2"></div>
+        <h3 id="certHeading" class="text-2xl sm:text-3xl font-black bm-gradient-text mb-1"></h3>
+        <p id="certCongratLine" class="text-xs text-slate-300 mb-3"></p>
+        <div id="certDisplayName" class="text-2xl sm:text-3xl font-black text-white py-2 px-5 rounded-xl bg-white/10 border border-white/15 inline-block mb-3"></div>
+        <p id="certAchievementText" class="text-xs sm:text-sm font-bold text-pink-300 mb-5"></p>
+        <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300 font-bold">
+          <span><span id="certDateLabel"></span>: <span id="certDate" dir="ltr"></span></span>
+          <span id="certSignText"></span>
+        </div>
+      </div>
+      <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" id="downloadCertPngBtn" class="bm-btn-primary px-5 py-2.5 text-xs flex items-center gap-2">
+          <i class="fa-solid fa-image"></i> <span id="downloadPngLabel"></span>
+        </button>
+        <button type="button" id="shareCertWaBtn" class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5B] text-white font-extrabold text-xs flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> <span id="shareWaLabel"></span>
+        </button>
+        <button type="button" id="printCertBtn" class="bm-btn-secondary px-5 py-2.5 text-xs flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> <span id="printPdfLabel"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 id="cartModalTitle" class="text-lg font-black"></h3>
+        <button type="button" id="closeCartBtn" class="bm-btn-secondary w-9 h-9 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex gap-2">
+        <input type="text" id="cartPromoInput" value="BMIND2" dir="ltr" class="bm-input flex-grow px-3 py-2 text-xs font-black uppercase text-center" />
+        <button type="button" id="applyCartPromoBtn" class="bm-btn-secondary px-4 py-2 text-xs"></button>
+      </div>
+      <div id="cartItemsList" class="overflow-y-auto space-y-2.5 flex-grow"></div>
+      <div id="cartSummary" class="pt-3 border-t border-white/10 space-y-1 text-xs font-bold"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" id="checkoutRawanBtn" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5B] text-white font-extrabold text-xs flex items-center justify-center gap-1.5"></button>
+        <button type="button" id="checkoutBaraaBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-xs flex items-center justify-center gap-1.5"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schools Modal -->
+  <div id="schoolsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="schoolsModalTitle" class="text-lg font-black"></h3>
+        <button type="button" id="closeSchoolsBtn" class="bm-btn-secondary w-9 h-9 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="schoolsModalSub" class="text-xs bm-muted"></p>
+      <a href="https://wa.me/962780680121" target="_blank" rel="noopener noreferrer" class="bm-card p-3.5 flex items-center justify-between hover:border-emerald-400">
+        <div><div id="schoolRawanName" class="font-black text-sm"></div><div class="text-xs bm-muted" dir="ltr">+962 78 068 0121</div></div>
+        <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
+      </a>
+      <a href="https://wa.me/962781345622" target="_blank" rel="noopener noreferrer" class="bm-card p-3.5 flex items-center justify-between hover:border-emerald-400">
+        <div><div id="schoolBaraaName" class="font-black text-sm"></div><div class="text-xs bm-muted" dir="ltr">+962 78 134 5622</div></div>
+        <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-xs w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="pinTitle" class="text-base font-black"></h3>
+        <button type="button" id="closePinBtn" class="bm-btn-secondary w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="pinForm" class="space-y-3">
+        <input type="password" id="pinInput" inputmode="numeric" required placeholder="••••" dir="ltr" class="bm-input w-full py-2.5 text-center text-lg font-black tracking-[0.4em]" />
+        <p id="pinError" class="hidden text-xs font-bold text-pink-400 text-center"></p>
+        <button type="submit" id="pinSubmitBtn" class="bm-btn-primary w-full py-2.5 text-sm"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bm-card max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="adminTitle" class="text-lg font-black"></h3>
+        <button type="button" id="closeAdminBtn" class="bm-btn-secondary w-9 h-9 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="adminTabPromoBtn" class="bm-btn-primary px-4 py-2 text-xs"></button>
+        <button type="button" id="adminTabBrandBtn" class="bm-btn-secondary px-4 py-2 text-xs"></button>
+        <button type="button" id="adminTabProductsBtn" class="bm-btn-secondary px-4 py-2 text-xs"></button>
+      </div>
+
+      <div id="adminPromoTab" class="space-y-3">
+        <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+          <input type="checkbox" id="adminPromoEnabled" class="w-4 h-4 accent-pink-500" />
+          <span id="adminPromoEnableLabel"></span>
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="adminCodeLabel" class="block text-xs bm-muted mb-1"></label>
+            <input type="text" id="adminPromoCode" dir="ltr" class="bm-input w-full px-3 py-2 text-sm font-black uppercase" />
+          </div>
+          <div>
+            <label id="adminAmountLabel" class="block text-xs bm-muted mb-1"></label>
+            <input type="number" id="adminPromoAmount" min="0.5" step="0.5" dir="ltr" class="bm-input w-full px-3 py-2 text-sm font-black" />
+          </div>
+        </div>
+        <button type="button" id="saveAdminPromoBtn" class="bm-btn-primary px-5 py-2.5 text-xs"></button>
+      </div>
+
+      <div id="adminBrandTab" class="hidden space-y-4">
+        <div class="bm-card p-4 space-y-2 border border-sky-400/35">
+          <div id="adminLogoTitle" class="font-bold text-sm text-sky-400"></div>
+          <p id="adminLogoDesc" class="text-[11px] bm-muted"></p>
+          <input type="file" accept="image/*" id="logoFileInput" class="text-xs w-full" />
+          <button type="button" id="resetLogoBtn" class="text-xs text-pink-400 font-bold hover:underline"></button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bm-card p-4 space-y-2">
+            <div class="font-bold text-sm">Rawan / روان</div>
+            <input type="file" accept="image/*" id="rawanFileInput" class="text-xs w-full" />
+            <button type="button" id="clearRawanPhotoBtn" class="text-xs text-pink-400 font-bold hover:underline"></button>
+          </div>
+          <div class="bm-card p-4 space-y-2">
+            <div class="font-bold text-sm">Baraa / براءة</div>
+            <input type="file" accept="image/*" id="baraaFileInput" class="text-xs w-full" />
+            <button type="button" id="clearBaraaPhotoBtn" class="text-xs text-pink-400 font-bold hover:underline"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminProductsTab" class="hidden space-y-3">
+        <div id="adminProductsList" class="space-y-2.5"></div>
+        <button type="button" id="saveAdminProductsBtn" class="bm-btn-primary px-5 py-2.5 text-xs"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const OWNER_PIN = "1992";
+      const JOD_TO_USD = 1.41;
+      const K = (name) => `bmind_${name}_v30`;
+
+      const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+      const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+      const I18N = {
+        ar: {
+          title: "B-Mind Store v30 | مكتبة الفيدك والحساب الذهني",
+          headerSub: "ألعاب وكتيبات الفيدك والحساب الذهني",
+          cartLabel: "السلة",
+          heroBadge: "المتجر الرقمي الرسمي • B-Mind",
+          heroTitle: 'مكتبة <span class="bm-gradient-text">B-Mind</span> للفيدك والحساب الذهني',
+          heroDesc: "مواقع تفاعلية، كتب إلكترونية بالتصحيح الفوري، وكتب PDF قابلة للطباعة مع باقات توفير وكود خصم فوري.",
+          searchPh: "ابحثي عن منتج، مستوى، فيدك، PDF، أو باقة...",
+          applyBtn: "تطبيق",
+          banner: (code, amt) => `✨ خصم ${amt} د.أ على جميع المنتجات والباقات (ما عدا ملفات PDF) باستخدام كود: ${code} ✨`,
+          promoActiveMsg: (code, amt) => `كود الخصم ${code} مفعّل: خصم ${amt} د.أ على كل منتج ما عدا ملفات PDF`,
+          promoInvalidMsg: "كود الخصم غير مطابق أو متوقف حالياً.",
+          hubQuizBadge: "6 أسئلة", hubQuizTitle: "اختبار تحديد المستوى", hubQuizDesc: "أجيبي على 6 أسئلة لمعرفة المستوى الأنسب وإصدار شهادة تهنئة.", hubQuizAction: "ابدأ الاختبار ←",
+          hubAbacusBadge: "سحب وإفلات", hubAbacusTitle: "جرّب المعداد التفاعلي", hubAbacusDesc: "6 تحديات بالسحب والإفلات مع تصفير وانتقال تلقائي وشهادة فورية.", hubAbacusAction: "افتح المعداد ←",
+          hubSchoolsBadge: "عروض خاصة", hubSchoolsTitle: "عروض المجموعات والمدارس", hubSchoolsDesc: "اسأل عن خصومات المدارس والمراكز عبر روان أو براءة.", hubSchoolsAction: "تواصل الآن",
+          hubShareBadge: "مشاركة سريعة", hubShareTitle: "مشاركة المتجر", hubShareDesc: "شارك رابط B-Mind Store على واتساب أو انسخ الرابط.", hubShareAction: "شارك الآن",
+          productsHeading: "المنتجات والباقات",
+          catAll: "الكل", catSites: "مواقع وأدلة تفاعلية", catBooks: "الكتب التفاعلية", catPdf: "ملفات PDF", catBundles: "الباقات",
+          pdfTag: "PDF • بدون خصم", eligibleTag: "مشمول بالخصم", addToCart: "للسلة",
+          trainersHeading: 'مدربات <span class="bm-gradient-text">B-Mind</span>',
+          trainersSub: "خبرة دولية معتمدة في الحساب الذهني والضرب الفيدي (Vedic Math).",
+          rawanName: "المدربة روان الدراويش", baraaName: "المدربة براءة أبو وردة",
+          credIntl: "مدربة دولية معتمدة للحساب الذهني والضرب الفيدي (Vedic Math)",
+          credLg: "حاصلة على شهادة معتمدة من أكاديمية العباقرة الصغار (Little Genius)",
+          reviewsHeading: "آراء المشتركين", addReviewBtn: "أضف تقييمك",
+          reviewNamePh: "الاسم", reviewTextPh: "اكتبي رأيك في منتجات B-Mind...", reviewSubmit: "نشر",
+          faqHeading: 'الأسئلة <span class="bm-gradient-text">الشائعة</span>',
+          footerCopy: "جميع الحقوق محفوظة © B-Mind | روان الدراويش & براءة أبو وردة",
+          quizModalTitle: "🎯 اختبار تحديد المستوى", quizProgress: (i, n) => `سؤال ${i} من ${n}`,
+          quizOpenCert: "🎓 إصدار شهادة التهنئة", quizRestart: "إعادة الاختبار",
+          quizLowTitle: "المستوى الأنسب: المستوى الأول", quizHighTitle: "مستوى رائع ومتميز!",
+          quizLowDesc: "ننصحك بباقة المستوى الأول الكاملة.", quizHighDesc: "يمكنك التقدم مع دليل الفيدك ماث أو الكتاب التفاعلي.",
+          abacusModalTitle: "🧮 المعداد التفاعلي (السوروبان)", abacusProgress: (i, n) => `سؤال ${i} من ${n}`,
+          abacusPrompt: (target) => `مثّل الرقم: <span class="text-pink-400" dir="ltr">${target}</span>`,
+          abacusReadoutLabel: "القيمة الحالية", tensLabel: "العشرات (10s)", onesLabel: "الآحاد (1s)",
+          abacusReset: "تصفير المعداد", abacusCheck: "تحقق من الإجابة",
+          abacusCorrectNext: (t) => `إجابة صحيحة! أحسنت (${t}) 🎉 جاري التصفير والانتقال...`,
+          abacusDone: "رائع! أكملت جميع الأسئلة الستة على المعداد بنجاح 🏆",
+          abacusWrong: (cur, t) => `القيمة الحالية ${cur} — مثّل الرقم ${t} (العشرات يسار، الآحاد يمين).`,
+          certInputLabel: "اكتب اسم الطالب ليظهر فوراً على الشهادة:", certNamePh: "مثال: البطل عمر / البطلة سارة",
+          certDefaultName: "بطل الحساب الذهني", certBadgeText: "شهادة تهنئة وتقدير • B-Mind Store",
+          certHeading: "بطل الحساب الذهني", certCongratLine: "يسرّ أكاديمية ومتجر B-Mind أن تهنئ",
+          certAchievementDefault: "لإتمامه تحديات الحساب الذهني والمعداد بنجاح وتميّز!",
+          certAchievementQuiz: (s, n) => `لإتمامه اختبار تحديد المستوى بنتيجة ${s} من ${n}!`,
+          certAchievementAbacus: "لإتقانه تمثيل جميع الأسئلة الستة على المعداد التفاعلي (السوروبان)!",
+          certDateLabel: "التاريخ", certSignText: "المدربتان: روان الدراويش & براءة أبو وردة",
+          downloadPngLabel: "تحميل كصورة PNG", shareWaLabel: "مشاركة واتساب", printPdfLabel: "طباعة / حفظ PDF",
+          cartModalTitle: "🛒 سلة المشتريات", applyCartPromo: "تطبيق الكود", emptyCart: "السلة فارغة حالياً",
+          subtotalLabel: "المجموع الفرعي:", discountLabel: (code) => `الخصم (${code} - ما عدا PDF):`, totalLabel: "الإجمالي النهائي:",
+          checkoutRawan: "روان (أورنج ماني: 0780680121)", checkoutBaraa: "براءة (كليك: 0781345622)",
+          schoolsModalTitle: "🏫 عروض المجموعات والمدارس", schoolsModalSub: "اختاري المدربة للتواصل مباشرة حول خصومات المدارس والمراكز:",
+          schoolRawanName: "المدربة روان الدراويش", schoolBaraaName: "المدربة براءة أبو وردة",
+          pinTitle: "🔒 رمز دخول الإدارة", pinError: "رمز المرور غير صحيح", pinSubmit: "دخول",
+          adminTitle: "لوحة التحكم (للمالكة)", adminTabPromo: "كود الخصم", adminTabBrand: "الشعار وصور المدربات", adminTabProducts: "المنتجات والأسعار",
+          adminPromoEnableLabel: "تفعيل كود الخصم (ما عدا ملفات PDF)", adminCodeLabel: "الكود", adminAmountLabel: "قيمة الخصم (د.أ)",
+          adminSave: "حفظ الإعدادات", adminSavePrices: "حفظ تعديلات الأسعار",
+          adminLogoTitle: "شعار B-Mind (ارفع ملف 16961.jpg الأصلي)", adminLogoDesc: "سيتم تحديث الشعار فوراً في الهيدر، الهيرو، الفوتر، والشهادة.",
+          resetLogoBtn: "العودة إلى الشعار المدمج (SVG)", clearPhotoBtn: "إزالة الصورة",
+          toastAdded: "تمت إضافة المنتج للسلة ✅", toastPng: "تم تحميل الشهادة بصيغة PNG ✅",
+          toastSaved: "تم الحفظ بنجاح ✅", toastCopied: "تم نسخ رابط المتجر!", toastReview: "شكراً لك! تم نشر تقييمك ✅", toastEmpty: "السلة فارغة",
+          waCert: (name, ach) => `🎉 شهادة تهنئة وإنجاز من B-Mind Store!\nالطالب/ة: ${name}\n${ach}\nالمدربتان: روان الدراويش & براءة أبو وردة`,
+          faqs: [
+            { q: "كيف أستلم المنتج بعد الدفع؟", a: "بعد تأكيد التحويل عبر الواتساب، يتم إرسال رابط الموقع/الكتاب التفاعلي أو ملف الـ PDF مباشرة." },
+            { q: "هل يشمل كود الخصم BMIND2 ملفات الـ PDF؟", a: "كود الخصم BMIND2 يخصم 2 د.أ من كل منتج وباقة تفاعلية، ويستثني ملفات الـ PDF." },
+            { q: "ما هي طرق الدفع المتاحة؟", a: "عبر أورنج ماني مع روان الدراويش (0780680121)، أو كليك / البنك العربي الإسلامي مع براءة أبو وردة (0781345622)." }
+          ]
+        },
+        en: {
+          title: "B-Mind Store v30 | Vedic & Mental Math Library",
+          headerSub: "Vedic Math & Mental Math Games & Workbooks",
+          cartLabel: "Cart",
+          heroBadge: "Official Digital Store • B-Mind",
+          heroTitle: '<span class="bm-gradient-text">B-Mind</span> Vedic & Mental Math Library',
+          heroDesc: "Interactive web portals, auto-graded digital workbooks, and printable PDFs with savings bundles and instant promo codes.",
+          searchPh: "Search product, level, Vedic, PDF, or bundle...",
+          applyBtn: "Apply",
+          banner: (code, amt) => `✨ ${amt} JOD off all products & bundles (excluding PDFs) with code: ${code} ✨`,
+          promoActiveMsg: (code, amt) => `Promo code ${code} active: ${amt} JOD off every non-PDF product`,
+          promoInvalidMsg: "Promo code is invalid or currently disabled.",
+          hubQuizBadge: "6 Questions", hubQuizTitle: "Placement Quiz", hubQuizDesc: "Answer 6 quick questions to find your ideal level and earn a certificate.", hubQuizAction: "Start Quiz →",
+          hubAbacusBadge: "Drag & Drop", hubAbacusTitle: "Try Soroban Abacus", hubAbacusDesc: "6 drag-and-drop challenges with auto-reset, auto-advance & certificate.", hubAbacusAction: "Open Abacus →",
+          hubSchoolsBadge: "Group Deals", hubSchoolsTitle: "Schools & Groups Offers", hubSchoolsDesc: "Ask about school & center discounts with Rawan or Baraa.", hubSchoolsAction: "Contact Now",
+          hubShareBadge: "Quick Share", hubShareTitle: "Share Store", hubShareDesc: "Share B-Mind Store on WhatsApp or copy the link.", hubShareAction: "Share Now",
+          productsHeading: "Products & Bundles",
+          catAll: "All", catSites: "Sites & Guides", catBooks: "Interactive Books", catPdf: "PDF Files", catBundles: "Bundles",
+          pdfTag: "PDF • No Discount", eligibleTag: "Promo Eligible", addToCart: "Add",
+          trainersHeading: '<span class="bm-gradient-text">B-Mind</span> Trainers',
+          trainersSub: "Certified international expertise in Mental Math & Vedic Math.",
+          rawanName: "Coach Rawan Aldarawish", baraaName: "Coach Baraa Abu Wardeh",
+          credIntl: "Certified International Trainer in Mental Math & Vedic Math",
+          credLg: "Certified by Little Genius International Academy",
+          reviewsHeading: "Student & Parent Reviews", addReviewBtn: "Add Review",
+          reviewNamePh: "Your Name", reviewTextPh: "Share your feedback on B-Mind products...", reviewSubmit: "Post",
+          faqHeading: 'Frequently Asked <span class="bm-gradient-text">Questions</span>',
+          footerCopy: "All rights reserved © B-Mind | Rawan Aldarawish & Baraa Abu Wardeh",
+          quizModalTitle: "🎯 Placement Quiz", quizProgress: (i, n) => `Question ${i} of ${n}`,
+          quizOpenCert: "🎓 Issue Certificate", quizRestart: "Restart Quiz",
+          quizLowTitle: "Recommended: Level 1", quizHighTitle: "Awesome & Advanced!",
+          quizLowDesc: "We recommend the Complete Level 1 Bundle.", quizHighDesc: "You can advance with the Interactive Vedic Math Guide or Book.",
+          abacusModalTitle: "🧮 Interactive Soroban Abacus", abacusProgress: (i, n) => `Question ${i} of ${n}`,
+          abacusPrompt: (target) => `Represent: <span class="text-pink-400" dir="ltr">${target}</span>`,
+          abacusReadoutLabel: "Current Value", tensLabel: "Tens (10s)", onesLabel: "Ones (1s)",
+          abacusReset: "Reset Abacus", abacusCheck: "Check Answer",
+          abacusCorrectNext: (t) => `Correct! Well done (${t}) 🎉 Resetting & advancing...`,
+          abacusDone: "Amazing! You completed all 6 abacus challenges 🏆",
+          abacusWrong: (cur, t) => `Current value is ${cur} — represent ${t} (Tens left, Ones right).`,
+          certInputLabel: "Type student name to update the certificate live:", certNamePh: "e.g., Champion Omar / Sarah",
+          certDefaultName: "Mental Math Champion", certBadgeText: "Certificate of Achievement • B-Mind Store",
+          certHeading: "Mental Math Champion", certCongratLine: "B-Mind Academy & Store proudly congratulates",
+          certAchievementDefault: "For completing the Mental Math & Abacus challenges with excellence!",
+          certAchievementQuiz: (s, n) => `For completing the Placement Quiz with a score of ${s} / ${n}!`,
+          certAchievementAbacus: "For mastering all 6 Soroban Abacus challenges!",
+          certDateLabel: "Date", certSignText: "Trainers: Rawan Aldarawish & Baraa Abu Wardeh",
+          downloadPngLabel: "Download PNG", shareWaLabel: "Share WhatsApp", printPdfLabel: "Print / Save PDF",
+          cartModalTitle: "🛒 Shopping Cart", applyCartPromo: "Apply Code", emptyCart: "Your cart is currently empty",
+          subtotalLabel: "Subtotal:", discountLabel: (code) => `Discount (${code} - excl. PDF):`, totalLabel: "Final Total:",
+          checkoutRawan: "Rawan (Orange Money: 0780680121)", checkoutBaraa: "Baraa (CliQ / IIAB: 0781345622)",
+          schoolsModalTitle: "🏫 Schools & Groups Offers", schoolsModalSub: "Choose a trainer to inquire about school & center discounts:",
+          schoolRawanName: "Coach Rawan Aldarawish", schoolBaraaName: "Coach Baraa Abu Wardeh",
+          pinTitle: "🔒 Owner PIN", pinError: "Incorrect PIN", pinSubmit: "Unlock",
+          adminTitle: "Owner Dashboard", adminTabPromo: "Promo Code", adminTabBrand: "Logo & Photos", adminTabProducts: "Products & Prices",
+          adminPromoEnableLabel: "Enable promo code (excludes PDF files)", adminCodeLabel: "Code", adminAmountLabel: "Discount Amount (JOD)",
+          adminSave: "Save Settings", adminSavePrices: "Save Price Updates",
+          adminLogoTitle: "B-Mind Logo (Upload original 16961.jpg)", adminLogoDesc: "Updates the logo immediately across Header, Hero, Footer, and Certificate.",
+          resetLogoBtn: "Restore Built-in SVG Logo", clearPhotoBtn: "Remove Photo",
+          toastAdded: "Added to cart ✅", toastPng: "Certificate downloaded as PNG ✅",
+          toastSaved: "Saved successfully ✅", toastCopied: "Store link copied!", toastReview: "Thank you! Review published ✅", toastEmpty: "Cart is empty",
+          waCert: (name, ach) => `🎉 B-Mind Store Certificate of Achievement!\nStudent: ${name}\n${ach}\nTrainers: Rawan Aldarawish & Baraa Abu Wardeh`,
+          faqs: [
+            { q: "How do I receive my order after payment?", a: "After confirming payment via WhatsApp, we send the interactive link/book or printable PDF directly." },
+            { q: "Does promo code BMIND2 apply to PDF files?", a: "BMIND2 deducts 2 JOD from every non-PDF product and bundle; PDF workbooks are excluded." },
+            { q: "What payment methods are supported?", a: "Orange Money with Rawan Aldarawish (0780680121), or CliQ / Arab Islamic Bank with Baraa Abu Wardeh (0781345622)." }
+          ]
+        }
+      };
+
+      const DEFAULT_PRODUCTS = [
+        { id: "vedic", cat: "sites", nameAr: "دليل الفيدك ماث التفاعلي", nameEn: "Interactive Vedic Math Guide", descAr: "موقع تفاعلي لقواعد الفيدك ماث والضرب السريع.", descEn: "Interactive portal for Vedic Math rules and fast multiplication.", priceJod: 10, priceUsd: 14, emoji: "⚡", isPdf: false },
+        { id: "mental", cat: "sites", nameAr: "الموقع الشامل للحساب الذهني", nameEn: "Comprehensive Mental Math Portal", descAr: "موقع شامل للحساب الذهني وتدريبات السوروبان.", descEn: "Complete mental math portal with Soroban practice drills.", priceJod: 12, priceUsd: 17, emoji: "🧮", isPdf: false },
+        { id: "book1", cat: "books", nameAr: "الكتاب التفاعلي للحساب الذهني - المستوى الأول", nameEn: "Interactive Mental Math Book - Level 1", descAr: "تطبيق عملي بالتصحيح الفوري وفلاش الأرقام بالإنجليزية.", descEn: "Hands-on book with instant grading and English Flash Anzan.", priceJod: 8, priceUsd: 11, emoji: "💻", isPdf: false },
+        { id: "pdf1", cat: "pdf", nameAr: "كتاب PDF قابل للطباعة - المستوى الأول", nameEn: "Printable PDF Workbook - Level 1", descAr: "ملف PDF عالي الدقة جاهز للطباعة (مستثنى من الخصم).", descEn: "Print-ready PDF workbook (excluded from promo discount).", priceJod: 3, priceUsd: 4, emoji: "📄", isPdf: true },
+        { id: "bundle1", cat: "bundles", nameAr: "باقة المستوى الأول الكاملة", nameEn: "Level 1 Complete Bundle", descAr: "الموقع الشامل + الكتاب التفاعلي + كتاب PDF المستوى الأول.", descEn: "Portal + Interactive Book + Printable PDF Workbook.", priceJod: 18, priceUsd: 25, emoji: "🎁", isPdf: false }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        { name: "أم عمر", stars: 5, text: "الكتاب التفاعلي رائع جداً وخلى ابني يحب الحساب الذهني بدون ملل!" },
+        { name: "سارة خالد", stars: 5, text: "المعداد التفاعلي ممتاز وسهل الاستخدام على التابلت والموبايل." },
+        { name: "المعلمة هبة", stars: 5, text: "باقة المستوى الأول متكاملة ووفرت عليّ وقتاً كبيراً في التحضير." }
+      ];
+
+      const CATEGORIES = [
+        { id: "all", key: "catAll" },
+        { id: "sites", key: "catSites" },
+        { id: "books", key: "catBooks" },
+        { id: "pdf", key: "catPdf" },
+        { id: "bundles", key: "catBundles" }
+      ];
+
+      const state = {
+        lang: safeGet(K("lang")) || "ar",
+        currency: safeGet(K("currency")) || "JOD",
+        theme: safeGet(K("theme")) || "dark",
+        cat: "all",
+        search: "",
+        products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
+        reviews: [...DEFAULT_REVIEWS],
+        cart: [],
+        promo: { enabled: true, code: "BMIND2", discountJod: 2 },
+        promoApplied: true,
+        certAchievementKey: "default"
+      };
+
+      try {
+        const sp = JSON.parse(safeGet(K("products")) || "null");
+        if (Array.isArray(sp) && sp.length) state.products = sp;
+        const sr = JSON.parse(safeGet(K("reviews")) || "null");
+        if (Array.isArray(sr) && sr.length) state.reviews = sr;
+        const sc = JSON.parse(safeGet(K("cart")) || "[]");
+        if (Array.isArray(sc)) state.cart = sc;
+        const spr = JSON.parse(safeGet(K("promo")) || "null");
+        if (spr && spr.code) state.promo = { ...state.promo, ...spr };
+      } catch {}
+
+      const T = () => I18N[state.lang] || I18N.ar;
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        document.getElementById("toastText").textContent = msg;
+        el.classList.remove("hidden");
+        el.classList.add("flex");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.add("hidden"); el.classList.remove("flex"); }, 2500);
+      }
+
+      /* Recreated 16961.jpg artwork as inline SVG */
+      function getBmindSvgMarkup() {
+        const gid = "bmGrad_" + Math.random().toString(36).slice(2, 7);
+        return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="B-Mind Logo">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="#080b12"/>
+          <path d="M26 16 C35 16 40 22 39 30 L34 45 L24 62 L32 66 L29 73 L33 77 C30 83 34 89 41 91 C47 93 48 99 42 104 L26 105 C33 102 36 96 32 92 C25 89 22 83 25 78 L21 73 L24 66 L16 62 L27 44 L31 30 C32 23 28 19 22 18 Z"
+                fill="none" stroke="url(#${gid})" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M35 16 C64 10 92 20 92 40 C92 52 80 58 64 59 C84 61 98 69 98 85 C98 102 72 108 38 105"
+                fill="none" stroke="url(#${gid})" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g stroke="url(#${gid})" stroke-width="1.35" opacity="0.9">
+            <line x1="56" y1="26" x2="68" y2="30"/><line x1="68" y1="30" x2="78" y2="39"/>
+            <line x1="56" y1="26" x2="48" y2="36"/><line x1="48" y1="36" x2="60" y2="41"/>
+            <line x1="68" y1="30" x2="60" y2="41"/><line x1="60" y1="41" x2="72" y2="48"/>
+            <line x1="78" y1="39" x2="72" y2="48"/><line x1="48" y1="36" x2="45" y2="49"/>
+            <line x1="45" y1="49" x2="58" y2="54"/><line x1="60" y1="41" x2="58" y2="54"/>
+            <line x1="72" y1="48" x2="58" y2="54"/><line x1="58" y1="54" x2="64" y2="66"/>
+            <line x1="64" y1="66" x2="76" y2="75"/><line x1="64" y1="66" x2="54" y2="76"/>
+            <line x1="54" y1="76" x2="67" y2="85"/><line x1="76" y1="75" x2="67" y2="85"/>
+            <line x1="67" y1="85" x2="74" y2="96"/><line x1="54" y1="76" x2="60" y2="92"/>
+          </g>
+          <circle cx="56" cy="26" r="2.7" fill="#38bdf8"/><circle cx="68" cy="30" r="2.5" fill="#f472b6"/>
+          <circle cx="78" cy="39" r="2.6" fill="#f472b6"/><circle cx="48" cy="36" r="2.4" fill="#38bdf8"/>
+          <circle cx="60" cy="41" r="2.8" fill="#a78bfa"/><circle cx="72" cy="48" r="2.5" fill="#f472b6"/>
+          <circle cx="45" cy="49" r="2.5" fill="#38bdf8"/><circle cx="58" cy="54" r="2.8" fill="#f472b6"/>
+          <circle cx="64" cy="66" r="2.7" fill="#a78bfa"/><circle cx="76" cy="75" r="2.4" fill="#f472b6"/>
+          <circle cx="54" cy="76" r="2.5" fill="#38bdf8"/><circle cx="67" cy="85" r="2.8" fill="#f472b6"/>
+          <circle cx="74" cy="96" r="2.3" fill="#38bdf8"/><circle cx="60" cy="92" r="2.3" fill="#a78bfa"/>
+        </svg>`;
+      }
+
+      function mountLogos() {
+        const custom = safeGet(K("custom_logo")) || "";
+        document.querySelectorAll(".bm-logo-slot").forEach(el => {
+          el.innerHTML = custom ? `<img src="${custom}" alt="B-Mind Logo" />` : getBmindSvgMarkup();
+        });
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        canvas.classList.remove("hidden");
+        const ctx = canvas.getContext("2d");
+        const colors = ["#38bdf8", "#f472b6", "#a78bfa", "#fde047", "#10b981"];
+        const pieces = Array.from({ length: 65 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 100,
+          s: 6 + Math.random() * 6,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 3
+        }));
+        let f = 0;
+        (function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); });
+          if (++f < 95) requestAnimationFrame(tick);
+          else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.classList.add("hidden"); }
+        })();
+      }
+
+      function unitPrice(p) { return state.currency === "USD" ? p.priceUsd : p.priceJod; }
+      function discountPerItem(p) {
+        if (!state.promo.enabled || !state.promoApplied || p.isPdf) return 0;
+        return state.currency === "USD" ? 3 : Number(state.promo.discountJod);
+      }
+      function fmt(n) { return state.currency === "USD" ? `$${n}` : (state.lang === "ar" ? `${n} د.أ` : `${n} JOD`); }
+
+      function updateAnnouncement() {
+        const bar = document.getElementById("announcementBar");
+        if (!state.promo.enabled) { bar.classList.add("hidden"); return; }
+        bar.classList.remove("hidden");
+        document.getElementById("announcementText").textContent = T().banner(state.promo.code, state.promo.discountJod);
+      }
+
+      function applyLanguage() {
+        const d = T();
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+        document.title = d.title;
+        document.getElementById("langLabel").textContent = state.lang === "ar" ? "EN" : "AR";
+        document.getElementById("headerSub").textContent = d.headerSub;
+        document.getElementById("cartBtnLabel").textContent = d.cartLabel;
+        document.getElementById("heroBadge").textContent = d.heroBadge;
+        document.getElementById("heroTitle").innerHTML = d.heroTitle;
+        document.getElementById("heroDesc").textContent = d.heroDesc;
+        document.getElementById("searchInput").placeholder = d.searchPh;
+        document.getElementById("applyHeroPromoBtn").textContent = d.applyBtn;
+        document.getElementById("heroPromoMsg").textContent = state.promoApplied ? d.promoActiveMsg(state.promo.code, state.promo.discountJod) : d.promoInvalidMsg;
+
+        document.getElementById("hubQuizBadge").textContent = d.hubQuizBadge;
+        document.getElementById("hubQuizTitle").textContent = d.hubQuizTitle;
+        document.getElementById("hubQuizDesc").textContent = d.hubQuizDesc;
+        document.getElementById("hubQuizAction").textContent = d.hubQuizAction;
+
+        document.getElementById("hubAbacusBadge").textContent = d.hubAbacusBadge;
+        document.getElementById("hubAbacusTitle").textContent = d.hubAbacusTitle;
+        document.getElementById("hubAbacusDesc").textContent = d.hubAbacusDesc;
+        document.getElementById("hubAbacusAction").textContent = d.hubAbacusAction;
+
+        document.getElementById("hubSchoolsBadge").textContent = d.hubSchoolsBadge;
+        document.getElementById("hubSchoolsTitle").textContent = d.hubSchoolsTitle;
+        document.getElementById("hubSchoolsDesc").textContent = d.hubSchoolsDesc;
+        document.getElementById("hubSchoolsAction").textContent = d.hubSchoolsAction;
+
+        document.getElementById("hubShareBadge").textContent = d.hubShareBadge;
+        document.getElementById("hubShareTitle").textContent = d.hubShareTitle;
+        document.getElementById("hubShareDesc").textContent = d.hubShareDesc;
+        document.getElementById("hubShareAction").textContent = d.hubShareAction;
+
+        document.getElementById("productsHeading").textContent = d.productsHeading;
+        document.getElementById("trainersHeading").innerHTML = d.trainersHeading;
+        document.getElementById("trainersSub").textContent = d.trainersSub;
+        document.getElementById("rawanName").textContent = d.rawanName;
+        document.getElementById("baraaName").textContent = d.baraaName;
+        document.querySelectorAll(".cred-intl").forEach(el => el.textContent = d.credIntl);
+        document.querySelectorAll(".cred-lg").forEach(el => el.textContent = d.credLg);
+
+        document.getElementById("reviewsHeading").textContent = d.reviewsHeading;
+        document.getElementById("toggleReviewFormBtn").innerHTML = `<i class="fa-solid fa-plus me-1 text-pink-400"></i> ${d.addReviewBtn}`;
+        document.getElementById("reviewName").placeholder = d.reviewNamePh;
+        document.getElementById("reviewText").placeholder = d.reviewTextPh;
+        document.getElementById("reviewSubmitBtn").textContent = d.reviewSubmit;
+        document.getElementById("faqHeading").innerHTML = d.faqHeading;
+        document.getElementById("footerCopy").textContent = d.footerCopy;
+
+        document.getElementById("quizModalTitle").textContent = d.quizModalTitle;
+        document.getElementById("quizOpenCertBtn").textContent = d.quizOpenCert;
+        document.getElementById("quizRestartBtn").textContent = d.quizRestart;
+
+        document.getElementById("abacusModalTitle").textContent = d.abacusModalTitle;
+        document.getElementById("abacusReadoutLabel").textContent = d.abacusReadoutLabel;
+        document.getElementById("tensLabel").textContent = d.tensLabel;
+        document.getElementById("onesLabel").textContent = d.onesLabel;
+        document.getElementById("abacusResetBtn").textContent = d.abacusReset;
+        document.getElementById("abacusCheckBtn").textContent = d.abacusCheck;
+
+        document.getElementById("certInputLabel").innerHTML = `<i class="fa-solid fa-pen-nib me-1"></i> ${d.certInputLabel}`;
+        document.getElementById("certLiveNameInput").placeholder = d.certNamePh;
+        document.getElementById("certBadgeText").textContent = d.certBadgeText;
+        document.getElementById("certHeading").textContent = d.certHeading;
+        document.getElementById("certCongratLine").textContent = d.certCongratLine;
+        document.getElementById("certDateLabel").textContent = d.certDateLabel;
+        document.getElementById("certSignText").textContent = d.certSignText;
+        document.getElementById("downloadPngLabel").textContent = d.downloadPngLabel;
+        document.getElementById("shareWaLabel").textContent = d.shareWaLabel;
+        document.getElementById("printPdfLabel").textContent = d.printPdfLabel;
+        refreshCertDisplay();
+
+        document.getElementById("cartModalTitle").textContent = d.cartModalTitle;
+        document.getElementById("applyCartPromoBtn").textContent = d.applyCartPromo;
+        document.getElementById("checkoutRawanBtn").innerHTML = `<i class="fa-brands fa-whatsapp text-base"></i> ${d.checkoutRawan}`;
+        document.getElementById("checkoutBaraaBtn").innerHTML = `<i class="fa-brands fa-whatsapp text-base"></i> ${d.checkoutBaraa}`;
+
+        document.getElementById("schoolsModalTitle").textContent = d.schoolsModalTitle;
+        document.getElementById("schoolsModalSub").textContent = d.schoolsModalSub;
+        document.getElementById("schoolRawanName").textContent = d.schoolRawanName;
+        document.getElementById("schoolBaraaName").textContent = d.schoolBaraaName;
+
+        document.getElementById("pinTitle").textContent = d.pinTitle;
+        document.getElementById("pinError").textContent = d.pinError;
+        document.getElementById("pinSubmitBtn").textContent = d.pinSubmit;
+
+        document.getElementById("adminTitle").textContent = d.adminTitle;
+        document.getElementById("adminTabPromoBtn").textContent = d.adminTabPromo;
+        document.getElementById("adminTabBrandBtn").textContent = d.adminTabBrand;
+        document.getElementById("adminTabProductsBtn").textContent = d.adminTabProducts;
+        document.getElementById("adminPromoEnableLabel").textContent = d.adminPromoEnableLabel;
+        document.getElementById("adminCodeLabel").textContent = d.adminCodeLabel;
+        document.getElementById("adminAmountLabel").textContent = d.adminAmountLabel;
+        document.getElementById("saveAdminPromoBtn").textContent = d.adminSave;
+        document.getElementById("saveAdminProductsBtn").textContent = d.adminSavePrices;
+        document.getElementById("adminLogoTitle").textContent = d.adminLogoTitle;
+        document.getElementById("adminLogoDesc").textContent = d.adminLogoDesc;
+        document.getElementById("resetLogoBtn").textContent = d.resetLogoBtn;
+        document.getElementById("clearRawanPhotoBtn").textContent = d.clearPhotoBtn;
+        document.getElementById("clearBaraaPhotoBtn").textContent = d.clearPhotoBtn;
+
+        updateAnnouncement();
+        renderCategories();
+        renderProducts();
+        renderCart();
+        renderFaqs();
+        renderAbacusQ();
+      }
+
+      function renderCategories() {
+        const wrap = document.getElementById("categoryFilters");
+        wrap.innerHTML = "";
+        CATEGORIES.forEach(c => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = state.cat === c.id ? "bm-btn-primary px-3.5 py-1.5 text-xs" : "bm-btn-secondary px-3.5 py-1.5 text-xs";
+          btn.textContent = T()[c.key];
+          btn.addEventListener("click", () => { state.cat = c.id; renderCategories(); renderProducts(); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productsGrid");
+        const q = state.search.trim().toLowerCase();
+        const list = state.products.filter(p => {
+          const okCat = state.cat === "all" || p.cat === state.cat;
+          const okQ = !q || p.nameAr.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q) || p.descAr.toLowerCase().includes(q) || p.descEn.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+        grid.innerHTML = "";
+        list.forEach(p => {
+          const base = unitPrice(p);
+          const disc = discountPerItem(p);
+          const finalP = Math.max(0, base - disc);
+          const card = document.createElement("article");
+          card.className = "bm-card bm-card-hover p-5 flex flex-col gap-3";
+          card.innerHTML = `
+            <div class="flex items-start justify-between">
+              <div class="w-12 h-12 rounded-xl bg-black/25 flex items-center justify-center text-2xl">${p.emoji}</div>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${p.isPdf ? "bg-slate-500/20 text-slate-300" : "bg-sky-500/15 text-sky-400"}">
+                ${p.isPdf ? T().pdfTag : (disc ? `-${fmt(disc)}` : T().eligibleTag)}
+              </span>
+            </div>
+            <h3 class="text-base font-black leading-snug">${state.lang === "ar" ? p.nameAr : p.nameEn}</h3>
+            <p class="text-xs bm-muted flex-grow">${state.lang === "ar" ? p.descAr : p.descEn}</p>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xl font-black bm-gradient-text">${fmt(finalP)}</span>
+                ${disc ? `<span class="text-xs line-through bm-muted ms-1.5">${fmt(base)}</span>` : ""}
+              </div>
+              <button type="button" class="add-btn bm-btn-primary px-4 py-2 text-xs">
+                <i class="fa-solid fa-cart-plus me-1"></i>${T().addToCart}
+              </button>
+            </div>
+          `;
+          card.querySelector(".add-btn").addEventListener("click", () => addToCart(p.id));
+          grid.appendChild(card);
+        });
+      }
+
+      function addToCart(id) {
+        const found = state.cart.find(i => i.id === id);
+        if (found) found.qty += 1; else state.cart.push({ id, qty: 1 });
+        safeSet(K("cart"), JSON.stringify(state.cart));
+        updateCartBadge();
+        toast(T().toastAdded);
+      }
+
+      function updateCartBadge() {
+        document.getElementById("cartBadge").textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      }
+
+      function renderCart() {
+        document.getElementById("cartPromoInput").value = state.promo.code;
+        const list = document.getElementById("cartItemsList");
+        const sum = document.getElementById("cartSummary");
+        if (!state.cart.length) {
+          list.innerHTML = `<p class="text-center py-8 bm-muted text-sm">${T().emptyCart}</p>`;
+          sum.innerHTML = "";
+          return;
+        }
+        let sub = 0, tot = 0;
+        list.innerHTML = "";
+        state.cart.forEach(item => {
+          const p = state.products.find(x => x.id === item.id);
+          if (!p) return;
+          const base = unitPrice(p);
+          const u = Math.max(0, base - discountPerItem(p));
+          sub += base * item.qty; tot += u * item.qty;
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 p-3 rounded-xl bg-black/20 border border-white/10";
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold truncate">${state.lang === "ar" ? p.nameAr : p.nameEn}</div>
+              <div class="text-xs text-sky-400 font-black">${fmt(u)} × ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="dec bm-btn-secondary w-7 h-7 text-xs">-</button>
+              <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+              <button type="button" class="inc bm-btn-secondary w-7 h-7 text-xs">+</button>
+            </div>
+          `;
+          row.querySelector(".dec").addEventListener("click", () => {
+            item.qty -= 1;
+            if (item.qty <= 0) state.cart = state.cart.filter(x => x.id !== item.id);
+            safeSet(K("cart"), JSON.stringify(state.cart)); updateCartBadge(); renderCart();
+          });
+          row.querySelector(".inc").addEventListener("click", () => {
+            item.qty += 1; safeSet(K("cart"), JSON.stringify(state.cart)); updateCartBadge(); renderCart();
+          });
+          list.appendChild(row);
+        });
+        const saved = sub - tot;
+        sum.innerHTML = `
+          <div class="flex justify-between bm-muted"><span>${T().subtotalLabel}</span><span>${fmt(sub)}</span></div>
+          ${saved > 0 ? `<div class="flex justify-between text-emerald-400"><span>${T().discountLabel(state.promo.code)}</span><span>-${fmt(saved)}</span></div>` : ""}
+          <div class="flex justify-between text-base font-black pt-1"><span>${T().totalLabel}</span><span class="bm-gradient-text">${fmt(tot)}</span></div>
+        `;
+      }
+
+      function checkoutWhatsApp(phone, trainer) {
+        if (!state.cart.length) { toast(T().toastEmpty); return; }
+        let tot = 0;
+        const lines = state.cart.map(i => {
+          const p = state.products.find(x => x.id === i.id);
+          const u = Math.max(0, unitPrice(p) - discountPerItem(p));
+          tot += u * i.qty;
+          return `- ${state.lang === "ar" ? p.nameAr : p.nameEn} × ${i.qty} = ${fmt(u * i.qty)}`;
+        }).join("\n");
+        const promo = (state.promo.enabled && state.promoApplied) ? `\nPromo: ${state.promo.code}` : "";
+        const msg = `B-Mind Store — ${trainer}\n${lines}${promo}\nTotal: ${fmt(tot)}`;
+        launchConfetti();
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      }
+
+      function renderReviews() {
+        document.getElementById("reviewsGrid").innerHTML = state.reviews.map(r => `
+          <div class="bm-card p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm">${r.name}</strong>
+              <span class="text-amber-400 text-xs">${"⭐".repeat(Number(r.stars) || 5)}</span>
+            </div>
+            <p class="text-xs sm:text-sm bm-muted leading-relaxed">${r.text}</p>
+          </div>
+        `).join("");
+      }
+
+      function renderFaqs() {
+        const list = document.getElementById("faqList");
+        list.innerHTML = "";
+        T().faqs.forEach(item => {
+          const box = document.createElement("div");
+          box.className = "bm-card overflow-hidden";
+          box.innerHTML = `
+            <button type="button" class="w-full p-4 flex items-center justify-between text-start font-bold text-sm">
+              <span>${item.q}</span>
+              <i class="fa-solid fa-chevron-down text-sky-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-4 pb-4 text-xs sm:text-sm bm-muted leading-relaxed">${item.a}</div>
+          `;
+          box.querySelector("button").addEventListener("click", () => {
+            box.querySelector("div").classList.toggle("hidden");
+            box.querySelector("i").classList.toggle("rotate-180");
+          });
+          list.appendChild(box);
+        });
+      }
+
+      // Certificate
+      function getStudentName() {
+        return (document.getElementById("certLiveNameInput").value || "").trim() || T().certDefaultName;
+      }
+      function getAchievementText() {
+        if (state.certAchievementKey === "quiz") return T().certAchievementQuiz(qScore, QUIZ.length);
+        if (state.certAchievementKey === "abacus") return T().certAchievementAbacus;
+        return T().certAchievementDefault;
+      }
+      function refreshCertDisplay() {
+        const raw = (document.getElementById("certLiveNameInput").value || "").trim();
+        document.getElementById("certDisplayName").textContent = raw || T().certDefaultName;
+        document.getElementById("certAchievementText").textContent = getAchievementText();
+      }
+      function openCertModal(key) {
+        state.certAchievementKey = key || "default";
+        const saved = safeGet(K("student_name")) || "";
+        const inp = document.getElementById("certLiveNameInput");
+        inp.value = saved;
+        document.getElementById("certDate").textContent = new Date().toISOString().slice(0, 10);
+        refreshCertDisplay();
+        document.getElementById("certModal").classList.remove("hidden");
+        document.getElementById("certModal").classList.add("flex");
+        launchConfetti();
+        setTimeout(() => inp.focus(), 100);
+      }
+
+      function drawBmindCanvasLogo(ctx, cx, cy, size) {
+        const x = cx - size / 2, y = cy - size / 2, s = size / 120;
+        ctx.save();
+        ctx.shadowColor = "rgba(244, 114, 182, 0.55)";
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = "#080b12";
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, size, size, size * 0.22);
+        else ctx.rect(x, y, size, size);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const g = ctx.createLinearGradient(x, y, x + size, y);
+        g.addColorStop(0, "#38bdf8"); g.addColorStop(0.5, "#a78bfa"); g.addColorStop(1, "#f472b6");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = size * 0.055;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x + 35 * s, y + 16 * s);
+        ctx.bezierCurveTo(x + 64 * s, y + 10 * s, x + 92 * s, y + 20 * s, x + 92 * s, y + 40 * s);
+        ctx.bezierCurveTo(x + 92 * s, y + 52 * s, x + 80 * s, y + 58 * s, x + 64 * s, y + 59 * s);
+        ctx.bezierCurveTo(x + 84 * s, y + 61 * s, x + 98 * s, y + 69 * s, x + 98 * s, y + 85 * s);
+        ctx.bezierCurveTo(x + 98 * s, y + 102 * s, x + 72 * s, y + 108 * s, x + 38 * s, y + 105 * s);
+        ctx.stroke();
+
+        ctx.lineWidth = size * 0.032;
+        ctx.beginPath();
+        ctx.moveTo(x + 26 * s, y + 16 * s);
+        ctx.lineTo(x + 34 * s, y + 45 * s);
+        ctx.lineTo(x + 24 * s, y + 62 * s);
+        ctx.lineTo(x + 32 * s, y + 66 * s);
+        ctx.lineTo(x + 29 * s, y + 73 * s);
+        ctx.lineTo(x + 33 * s, y + 77 * s);
+        ctx.lineTo(x + 38 * s, y + 105 * s);
+        ctx.stroke();
+
+        const nodes = [[56,26,"#38bdf8"],[68,30,"#f472b6"],[78,39,"#f472b6"],[48,36,"#38bdf8"],[60,41,"#a78bfa"],[72,48,"#f472b6"],[45,49,"#38bdf8"],[58,54,"#f472b6"],[64,66,"#a78bfa"],[76,75,"#f472b6"],[54,76,"#38bdf8"],[67,85,"#f472b6"]];
+        ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+        for (let i = 0; i < nodes.length - 1; i++) {
+          ctx.beginPath(); ctx.moveTo(x + nodes[i][0] * s, y + nodes[i][1] * s); ctx.lineTo(x + nodes[i + 1][0] * s, y + nodes[i + 1][1] * s); ctx.stroke();
+        }
+        nodes.forEach(([nx, ny, c]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + nx * s, y + ny * s, 2.7 * s, 0, Math.PI * 2); ctx.fill(); });
+        ctx.restore();
+      }
+
+      function downloadCertificatePNG() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1200; canvas.height = 850;
+        const ctx = canvas.getContext("2d");
+
+        const bg = ctx.createLinearGradient(0, 0, 1200, 850);
+        bg.addColorStop(0, "#080b12"); bg.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 850);
+
+        const borderGrad = ctx.createLinearGradient(42, 42, 1158, 808);
+        borderGrad.addColorStop(0, "#38bdf8"); borderGrad.addColorStop(1, "#f472b6");
+        ctx.strokeStyle = borderGrad; ctx.lineWidth = 10; ctx.strokeRect(42, 42, 1116, 766);
+
+        const finalize = () => {
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 30px Inter, Arial, sans-serif";
+          ctx.fillText(T().certBadgeText, 600, 290);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "900 52px Inter, Arial, sans-serif";
+          ctx.fillText(T().certHeading, 600, 360);
+          ctx.fillStyle = "#f472b6"; ctx.font = "900 64px Inter, Arial, sans-serif";
+          ctx.fillText(getStudentName(), 600, 465);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 30px Inter, Arial, sans-serif";
+          ctx.fillText(getAchievementText(), 600, 555);
+          const dt = document.getElementById("certDate").textContent || new Date().toISOString().slice(0, 10);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "bold 24px Inter, Arial, sans-serif";
+          ctx.fillText(`${T().certDateLabel}: ${dt}   |   ${T().certSignText}`, 600, 710);
+
+          const a = document.createElement("a");
+          a.download = `B-Mind-Certificate-${getStudentName().replace(/\s+/g, "-")}.png`;
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a); a.click(); a.remove();
+          toast(T().toastPng);
+        };
+
+        const customLogo = safeGet(K("custom_logo")) || "";
+        if (customLogo) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.save(); ctx.shadowColor = "rgba(244,114,182,0.5)"; ctx.shadowBlur = 28;
+            ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(535, 85, 130, 130, 28); else ctx.rect(535, 85, 130, 130);
+            ctx.clip(); ctx.drawImage(img, 535, 85, 130, 130); ctx.restore();
+            finalize();
+          };
+          img.onerror = () => { drawBmindCanvasLogo(ctx, 600, 150, 130); finalize(); };
+          img.src = customLogo;
+        } else {
+          drawBmindCanvasLogo(ctx, 600, 150, 130);
+          finalize();
+        }
+      }
+
+      document.getElementById("certLiveNameInput").addEventListener("input", e => {
+        safeSet(K("student_name"), e.target.value);
+        refreshCertDisplay();
+      });
+      document.getElementById("downloadCertPngBtn").addEventListener("click", downloadCertificatePNG);
+      document.getElementById("shareCertWaBtn").addEventListener("click", () => {
+        const msg = T().waCert(getStudentName(), getAchievementText());
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("printCertBtn").addEventListener("click", () => { refreshCertDisplay(); window.print(); });
+      document.getElementById("closeCertBtn").addEventListener("click", () => {
+        document.getElementById("certModal").classList.add("hidden");
+        document.getElementById("certModal").classList.remove("flex");
+      });
+
+      // Soroban Abacus
+      const ABACUS_TARGETS = [3, 7, 12, 24, 35, 48];
+      let abacusQIdx = 0, abacusTransitioning = false, abacusTimer = null;
+      const abacusState = {
+        tens: { heaven: false, earth: [false, false, false, false] },
+        ones: { heaven: false, earth: [false, false, false, false] }
+      };
+
+      function getAbacusVal() {
+        return ((abacusState.tens.heaven ? 5 : 0) + abacusState.tens.earth.filter(Boolean).length) * 10
+             + ((abacusState.ones.heaven ? 5 : 0) + abacusState.ones.earth.filter(Boolean).length);
+      }
+
+      function syncBeads() {
+        ["tens", "ones"].forEach(col => {
+          const st = abacusState[col];
+          const h = document.querySelector(`.soroban-bead[data-col="${col}"][data-type="heaven"]`);
+          if (h) { h.style.top = st.heaven ? "44px" : "8px"; h.classList.toggle("active", st.heaven); }
+          st.earth.forEach((up, i) => {
+            const e = document.querySelector(`.soroban-bead[data-col="${col}"][data-type="earth"][data-index="${i}"]`);
+            if (e) { e.style.top = (up ? 92 + i * 32 : 128 + i * 32) + "px"; e.classList.toggle("active", up); }
+          });
+        });
+        document.getElementById("abacusReadout").textContent = getAbacusVal();
+      }
+
+      function resetAbacus() {
+        abacusState.tens = { heaven: false, earth: [false, false, false, false] };
+        abacusState.ones = { heaven: false, earth: [false, false, false, false] };
+        syncBeads();
+        document.getElementById("abacusFeedback").classList.add("hidden");
+      }
+
+      function renderAbacusQ() {
+        clearTimeout(abacusTimer);
+        abacusTransitioning = false;
+        const target = ABACUS_TARGETS[abacusQIdx];
+        document.getElementById("abacusQProgress").textContent = T().abacusProgress(abacusQIdx + 1, ABACUS_TARGETS.length);
+        document.getElementById("abacusQPrompt").innerHTML = T().abacusPrompt(target);
+        resetAbacus();
+      }
+
+      function handleAbacusCorrect() {
+        if (abacusTransitioning) return;
+        abacusTransitioning = true;
+        const fb = document.getElementById("abacusFeedback");
+        fb.classList.remove("hidden");
+        fb.className = "text-center text-xs font-extrabold py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/35";
+        launchConfetti();
+        if (abacusQIdx < ABACUS_TARGETS.length - 1) {
+          fb.textContent = T().abacusCorrectNext(ABACUS_TARGETS[abacusQIdx]);
+          abacusTimer = setTimeout(() => { abacusQIdx++; renderAbacusQ(); }, 900);
+        } else {
+          fb.textContent = T().abacusDone;
+          abacusTimer = setTimeout(() => {
+            resetAbacus(); abacusTransitioning = false;
+            document.getElementById("abacusModal").classList.add("hidden");
+            document.getElementById("abacusModal").classList.remove("flex");
+            openCertModal("abacus");
+          }, 900);
+        }
+      }
+
+      document.querySelectorAll(".soroban-bead").forEach(bead => {
+        let startY = 0, dragging = false, startTop = 0;
+        const col = bead.dataset.col, type = bead.dataset.type, idx = parseInt(bead.dataset.index, 10);
+        bead.addEventListener("pointerdown", e => {
+          if (abacusTransitioning) return;
+          dragging = true; startY = e.clientY; startTop = parseFloat(bead.style.top) || 0;
+          bead.style.transition = "none";
+          try { bead.setPointerCapture(e.pointerId); } catch {}
+        });
+        bead.addEventListener("pointermove", e => {
+          if (!dragging || abacusTransitioning) return;
+          const nt = startTop + (e.clientY - startY);
+          bead.style.top = (type === "heaven" ? Math.max(8, Math.min(44, nt)) : Math.max(92 + idx * 32, Math.min(128 + idx * 32, nt))) + "px";
+        });
+        const end = e => {
+          if (!dragging) return;
+          dragging = false; bead.style.transition = "";
+          const d = e.clientY - startY;
+          if (type === "heaven") {
+            abacusState[col].heaven = Math.abs(d) <= 8 ? !abacusState[col].heaven : d > 8;
+          } else {
+            if (Math.abs(d) <= 8) {
+              const target = !abacusState[col].earth[idx];
+              if (target) { for (let k = 0; k <= idx; k++) abacusState[col].earth[k] = true; }
+              else { for (let k = idx; k < 4; k++) abacusState[col].earth[k] = false; }
+            } else if (d < -8) { for (let k = 0; k <= idx; k++) abacusState[col].earth[k] = true; }
+            else { for (let k = idx; k < 4; k++) abacusState[col].earth[k] = false; }
+          }
+          syncBeads();
+          if (!abacusTransitioning && getAbacusVal() === ABACUS_TARGETS[abacusQIdx]) handleAbacusCorrect();
+        };
+        bead.addEventListener("pointerup", end);
+        bead.addEventListener("pointercancel", end);
+      });
+
+      document.getElementById("openAbacusBtn").addEventListener("click", () => {
+        abacusQIdx = 0; renderAbacusQ();
+        document.getElementById("abacusModal").classList.remove("hidden");
+        document.getElementById("abacusModal").classList.add("flex");
+      });
+      document.getElementById("closeAbacusBtn").addEventListener("click", () => {
+        clearTimeout(abacusTimer); abacusTransitioning = false;
+        document.getElementById("abacusModal").classList.add("hidden");
+        document.getElementById("abacusModal").classList.remove("flex");
+      });
+      document.getElementById("abacusResetBtn").addEventListener("click", () => { if (!abacusTransitioning) resetAbacus(); });
+      document.getElementById("abacusCheckBtn").addEventListener("click", () => {
+        if (abacusTransitioning) return;
+        if (getAbacusVal() === ABACUS_TARGETS[abacusQIdx]) handleAbacusCorrect();
+        else {
+          const fb = document.getElementById("abacusFeedback");
+          fb.classList.remove("hidden");
+          fb.className = "text-center text-xs font-extrabold py-2 px-3 rounded-xl bg-pink-500/15 text-pink-400 border border-pink-500/35";
+          fb.textContent = T().abacusWrong(getAbacusVal(), ABACUS_TARGETS[abacusQIdx]);
+        }
+      });
+
+      // Placement Quiz
+      const QUIZ = [
+        { ar: "ما هو ناتج: 2 + 1 على المعداد؟", en: "What is 2 + 1 on the abacus?", opts: ["2", "3", "4", "5"], ans: 1 },
+        { ar: "ما هي قيمة الخرزة العلوية في عمود الآحاد؟", en: "Value of the upper bead in the ones rod?", opts: ["1", "4", "5", "10"], ans: 2 },
+        { ar: "ما هو ناتج: 5 + 3 = ؟", en: "What is 5 + 3?", opts: ["6", "7", "8", "9"], ans: 2 },
+        { ar: "كم تساوي خرزتان سفليتان في عمود العشرات؟", en: "Value of 2 lower beads in tens?", opts: ["2", "10", "20", "50"], ans: 2 },
+        { ar: "ما هو ناتج: 10 + 5 + 2 = ؟", en: "What is 10 + 5 + 2?", opts: ["15", "16", "17", "18"], ans: 2 },
+        { ar: "في الفيدك ماث، ما هو ناتج: 11 × 12 = ؟", en: "In Vedic Math, what is 11 × 12?", opts: ["121", "132", "142", "123"], ans: 1 }
+      ];
+      let qIdx = 0, qScore = 0;
+
+      function renderQuiz() {
+        const q = QUIZ[qIdx];
+        document.getElementById("quizProgressText").textContent = T().quizProgress(qIdx + 1, QUIZ.length);
+        document.getElementById("quizProgressBar").style.width = `${((qIdx + 1) / QUIZ.length) * 100}%`;
+        document.getElementById("quizQuestionArea").classList.remove("hidden");
+        document.getElementById("quizResultArea").classList.add("hidden");
+        document.getElementById("quizQuestionText").textContent = state.lang === "ar" ? q.ar : q.en;
+        const grid = document.getElementById("quizOptionsGrid");
+        grid.innerHTML = "";
+        q.opts.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.dir = "ltr";
+          b.className = "bm-btn-secondary py-3 text-base font-black";
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            if (i === q.ans) qScore++;
+            qIdx++;
+            if (qIdx < QUIZ.length) renderQuiz();
+            else {
+              document.getElementById("quizQuestionArea").classList.add("hidden");
+              document.getElementById("quizResultArea").classList.remove("hidden");
+              document.getElementById("quizScoreBadge").textContent = `${qScore} / ${QUIZ.length}`;
+              document.getElementById("quizResultTitle").textContent = qScore <= 3 ? T().quizLowTitle : T().quizHighTitle;
+              document.getElementById("quizResultDesc").textContent = qScore <= 3 ? T().quizLowDesc : T().quizHighDesc;
+              launchConfetti();
+            }
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      document.getElementById("openQuizBtn").addEventListener("click", () => {
+        qIdx = 0; qScore = 0; renderQuiz();
+        document.getElementById("quizModal").classList.remove("hidden");
+        document.getElementById("quizModal").classList.add("flex");
+      });
+      document.getElementById("closeQuizBtn").addEventListener("click", () => {
+        document.getElementById("quizModal").classList.add("hidden");
+        document.getElementById("quizModal").classList.remove("flex");
+      });
+      document.getElementById("quizRestartBtn").addEventListener("click", () => { qIdx = 0; qScore = 0; renderQuiz(); });
+      document.getElementById("quizOpenCertBtn").addEventListener("click", () => {
+        document.getElementById("quizModal").classList.add("hidden");
+        document.getElementById("quizModal").classList.remove("flex");
+        openCertModal("quiz");
+      });
+
+      // Trainer Photos & Logo Upload
+      function renderTrainerPhotos() {
+        const apply = (imgId, fbId, src) => {
+          const img = document.getElementById(imgId), fb = document.getElementById(fbId);
+          if (src) {
+            img.src = src; img.classList.remove("hidden"); fb.classList.add("hidden");
+            img.onerror = () => { img.classList.add("hidden"); fb.classList.remove("hidden"); };
+          } else { img.removeAttribute("src"); img.classList.add("hidden"); fb.classList.remove("hidden"); }
+        };
+        apply("rawanImg", "rawanFallback", safeGet(K("rawan_photo")) || "");
+        apply("baraaImg", "baraaFallback", safeGet(K("baraa_photo")) || "");
+      }
+
+      function bindFileUpload(inputId, key, onDone) {
+        document.getElementById(inputId).addEventListener("change", e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => { safeSet(key, r.result); onDone(); toast(T().toastSaved); };
+          r.readAsDataURL(f);
+        });
+      }
+      bindFileUpload("logoFileInput", K("custom_logo"), mountLogos);
+      bindFileUpload("rawanFileInput", K("rawan_photo"), renderTrainerPhotos);
+      bindFileUpload("baraaFileInput", K("baraa_photo"), renderTrainerPhotos);
+      document.getElementById("resetLogoBtn").addEventListener("click", () => { safeSet(K("custom_logo"), ""); mountLogos(); toast(T().toastSaved); });
+      document.getElementById("clearRawanPhotoBtn").addEventListener("click", () => { safeSet(K("rawan_photo"), ""); renderTrainerPhotos(); toast(T().toastSaved); });
+      document.getElementById("clearBaraaPhotoBtn").addEventListener("click", () => { safeSet(K("baraa_photo"), ""); renderTrainerPhotos(); toast(T().toastSaved); });
+
+      // Controls
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("themeIcon").className = t === "dark" ? "fa-solid fa-sun text-amber-400" : "fa-solid fa-moon text-sky-600";
+        safeSet(K("theme"), t);
+      }
+      document.getElementById("themeToggle").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+      document.getElementById("currencyToggle").addEventListener("click", () => {
+        state.currency = state.currency === "JOD" ? "USD" : "JOD";
+        safeSet(K("currency"), state.currency);
+        document.getElementById("currencyLabel").textContent = state.currency;
+        renderProducts(); renderCart();
+      });
+      document.getElementById("langToggle").addEventListener("click", () => {
+        state.lang = state.lang === "ar" ? "en" : "ar";
+        safeSet(K("lang"), state.lang);
+        applyLanguage();
+      });
+      document.getElementById("closeAnnouncementBtn").addEventListener("click", () => document.getElementById("announcementBar").classList.add("hidden"));
+      document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderProducts(); });
+
+      function applyPromoCode(raw) {
+        const val = (raw || "").trim().toUpperCase();
+        state.promoApplied = state.promo.enabled && val === state.promo.code.toUpperCase();
+        document.getElementById("heroPromoInput").value = val;
+        document.getElementById("cartPromoInput").value = val;
+        const msg = document.getElementById("heroPromoMsg");
+        msg.className = state.promoApplied ? "text-xs font-bold text-emerald-400 mt-2.5" : "text-xs font-bold text-pink-400 mt-2.5";
+        msg.textContent = state.promoApplied ? T().promoActiveMsg(state.promo.code, state.promo.discountJod) : T().promoInvalidMsg;
+        if (state.promoApplied) launchConfetti();
+        updateAnnouncement(); renderProducts(); renderCart();
+      }
+      document.getElementById("applyHeroPromoBtn").addEventListener("click", () => applyPromoCode(document.getElementById("heroPromoInput").value));
+      document.getElementById("applyCartPromoBtn").addEventListener("click", () => applyPromoCode(document.getElementById("cartPromoInput").value));
+
+      document.getElementById("toggleReviewFormBtn").addEventListener("click", () => document.getElementById("reviewForm").classList.toggle("hidden"));
+      document.getElementById("reviewForm").addEventListener("submit", e => {
+        e.preventDefault();
+        state.reviews.unshift({
+          name: document.getElementById("reviewName").value.trim(),
+          stars: Number(document.getElementById("reviewStars").value) || 5,
+          text: document.getElementById("reviewText").value.trim()
+        });
+        safeSet(K("reviews"), JSON.stringify(state.reviews));
+        e.target.reset(); e.target.classList.add("hidden");
+        renderReviews(); launchConfetti(); toast(T().toastReview);
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", () => { renderCart(); document.getElementById("cartModal").classList.remove("hidden"); document.getElementById("cartModal").classList.add("flex"); });
+      document.getElementById("closeCartBtn").addEventListener("click", () => { document.getElementById("cartModal").classList.add("hidden"); document.getElementById("cartModal").classList.remove("flex"); });
+      document.getElementById("checkoutRawanBtn").addEventListener("click", () => checkoutWhatsApp("962780680121", "Rawan Aldarawish"));
+      document.getElementById("checkoutBaraaBtn").addEventListener("click", () => checkoutWhatsApp("962781345622", "Baraa Abu Wardeh"));
+
+      document.getElementById("openSchoolsBtn").addEventListener("click", () => { document.getElementById("schoolsModal").classList.remove("hidden"); document.getElementById("schoolsModal").classList.add("flex"); });
+      document.getElementById("closeSchoolsBtn").addEventListener("click", () => { document.getElementById("schoolsModal").classList.add("hidden"); document.getElementById("schoolsModal").classList.remove("flex"); });
+
+      document.getElementById("shareStoreBtn").addEventListener("click", async () => {
+        const url = window.location.href;
+        if (navigator.share) { try { await navigator.share({ title: "B-Mind Store", url }); return; } catch {} }
+        try {
+          const ta = document.createElement("textarea"); ta.value = url;
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        } catch {}
+        toast(T().toastCopied);
+      });
+
+      // Admin Dashboard
+      function renderAdminProducts() {
+        document.getElementById("adminProductsList").innerHTML = state.products.map((p, i) => `
+          <div class="bm-card p-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <span class="sm:col-span-6 text-xs font-bold">${state.lang === "ar" ? p.nameAr : p.nameEn}</span>
+            <input type="number" step="0.5" min="0" data-idx="${i}" data-field="priceJod" value="${p.priceJod}" class="bm-input sm:col-span-3 px-2.5 py-1.5 text-xs text-center font-bold" />
+            <input type="number" step="0.5" min="0" data-idx="${i}" data-field="priceUsd" value="${p.priceUsd}" class="bm-input sm:col-span-3 px-2.5 py-1.5 text-xs text-center font-bold" />
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("saveAdminProductsBtn").addEventListener("click", () => {
+        document.querySelectorAll("#adminProductsList input").forEach(inp => {
+          state.products[Number(inp.dataset.idx)][inp.dataset.field] = parseFloat(inp.value) || 0;
+        });
+        safeSet(K("products"), JSON.stringify(state.products));
+        renderProducts(); renderCart(); toast(T().toastSaved);
+      });
+
+      function switchAdminTab(active) {
+        ["Promo", "Brand", "Products"].forEach(name => {
+          const isAct = name === active;
+          document.getElementById(`admin${name}Tab`).classList.toggle("hidden", !isAct);
+          document.getElementById(`adminTab${name}Btn`).className = isAct ? "bm-btn-primary px-4 py-2 text-xs" : "bm-btn-secondary px-4 py-2 text-xs";
+        });
+        if (active === "Products") renderAdminProducts();
+      }
+      document.getElementById("adminTabPromoBtn").addEventListener("click", () => switchAdminTab("Promo"));
+      document.getElementById("adminTabBrandBtn").addEventListener("click", () => switchAdminTab("Brand"));
+      document.getElementById("adminTabProductsBtn").addEventListener("click", () => switchAdminTab("Products"));
+
+      function openPin() {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").classList.add("hidden");
+        document.getElementById("pinModal").classList.remove("hidden");
+        document.getElementById("pinModal").classList.add("flex");
+      }
+      document.getElementById("headerAdminBtn").addEventListener("click", openPin);
+      document.getElementById("footerAdminBtn").addEventListener("click", openPin);
+      document.getElementById("closePinBtn").addEventListener("click", () => { document.getElementById("pinModal").classList.add("hidden"); document.getElementById("pinModal").classList.remove("flex"); });
+      document.getElementById("pinForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (document.getElementById("pinInput").value.trim() === OWNER_PIN) {
+          document.getElementById("pinModal").classList.add("hidden"); document.getElementById("pinModal").classList.remove("flex");
+          document.getElementById("adminPromoEnabled").checked = state.promo.enabled;
+          document.getElementById("adminPromoCode").value = state.promo.code;
+          document.getElementById("adminPromoAmount").value = state.promo.discountJod;
+          switchAdminTab("Promo");
+          document.getElementById("adminModal").classList.remove("hidden"); document.getElementById("adminModal").classList.add("flex");
+        } else {
+          document.getElementById("pinError").classList.remove("hidden");
+        }
+      });
+      document.getElementById("closeAdminBtn").addEventListener("click", () => { document.getElementById("adminModal").classList.add("hidden"); document.getElementById("adminModal").classList.remove("flex"); });
+      document.getElementById("saveAdminPromoBtn").addEventListener("click", () => {
+        state.promo.enabled = document.getElementById("adminPromoEnabled").checked;
+        state.promo.code = (document.getElementById("adminPromoCode").value || "BMIND2").trim().toUpperCase();
+        state.promo.discountJod = parseFloat(document.getElementById("adminPromoAmount").value) || 2;
+        safeSet(K("promo"), JSON.stringify(state.promo));
+        document.getElementById("heroPromoInput").value = state.promo.code;
+        applyLanguage(); toast(T().toastSaved);
+      });
+
+      // Boot
+      mountLogos();
+      applyTheme(state.theme);
+      document.getElementById("currencyLabel").textContent = state.currency;
+      document.getElementById("heroPromoInput").value = state.promo.code;
+      updateCartBadge();
+      renderTrainerPhotos();
+      renderReviews();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
